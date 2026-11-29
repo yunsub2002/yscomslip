@@ -178,28 +178,28 @@ THEMES = {
         tags=['텐트 빗소리', '캠핑 빗소리', '빗소리 asmr', '수면 빗소리', '캠핑 asmr', 'rain on tent', '자연의 소리', '수면음악', '백색소음', '천둥소리']),
     # ───────── 드림코어 도트 (pixel=True: 도트 장면 · 도트 썸네일 · 영문 와이드 제목)
     'dream_lasttrain': dict(
-        name='퇴근길 막차, 꿈속 드림웨이브', en='ｌａｓｔ　ｔｒａｉｎ　ｈｏｍｅ', short=['ｌａｓｔ　ｔｒａｉｎ　ｈｏｍｅ', '퇴근길 막차에서 잠들기'], emoji='🌃',
+        name='퇴근길 막차, 꿈속 드림웨이브', en='ｌａｓｔ　ｔｒａｉｎ　ｈｏｍｅ', short=['ｌａｓｔ\u3000ｔｒａｉｎ\u3000ｈｏｍｅ', 'the last train home'], emoji='🌃',
         style=['dreamwave', 'dream_vibes', 'dream_ambient', 'dreamwave'], layers={'vinyl': -20}, pixel=True,
         scenes=['px_train', 'px_city', 'px_street', 'px_train', 'px_room', 'px_clouds'], thumb='px_train', glow='#ff8fd0', kids=False, scene_db=-2,
         sub='도트 드림코어 로파이 · 잠들기 전 수면음악',
         desc='야근 끝, 막차 창밖으로 노을 진 도시가 천천히 지나갑니다. 80년대 신스 패드와 일렉피아노가 오래된 테이프처럼 살짝 울렁이며 흐르고, 덜컹이는 레일 소리에서 비 오는 편의점 거리, 작은 내 방까지 이어지는 꿈속 퇴근길이에요.',
         tags=['드림코어', 'dreamcore', '로파이', 'lofi', '베이퍼웨이브', 'vaporwave', '신스웨이브', '도트', '픽셀아트', 'pixel art', '퇴근길 음악', '수면음악', '잠잘때 듣는 음악', 'sleep music', 'chill', '시티팝']),
     'dream_rainroom': dict(
-        name='비 오는 새벽 3시, 내 방 로파이', en='ｍｉｄｎｉｇｈｔ　ｒａｉｎ　ｒｏｏｍ', short=['ｍｉｄｎｉｇｈｔ　ｒａｉｎ', '비 오는 새벽, 내 방'], emoji='🌧️',
+        name='비 오는 새벽 3시, 내 방 로파이', en='ｍｉｄｎｉｇｈｔ　ｒａｉｎ　ｒｏｏｍ', short=['ｍｉｄｎｉｇｈｔ\u3000ｒａｉｎ', '3am, rain and lofi'], emoji='🌧️',
         style=['dream_vibes', 'dream_glass', 'dreamwave', 'dream_ambient'], layers={'vinyl': -16}, pixel=True,
         scenes=['px_room', 'px_street', 'px_room', 'px_pool', 'px_city', 'px_room'], thumb='px_room', glow='#7fffd0', kids=False, scene_db=-1,
         sub='빗소리 · LP 잡음 · 도트 로파이 수면음악',
         desc='창밖엔 비가 내리고 CRT 모니터만 조용히 빛나는 새벽의 작은 방. 고양이는 침대 위에서 잠들었고, LP 잡음과 빗소리 위로 느린 일렉피아노와 비브라폰이 흐릅니다.',
         tags=['로파이', 'lofi', '빗소리', '드림코어', 'dreamcore', '도트', '픽셀아트', 'pixel art', 'lofi rain', 'LP 잡음', '새벽 감성', '수면음악', '공부할때 듣는 음악', 'sleep music', 'chill beats', '베이퍼웨이브']),
     'dream_cloudhall': dict(
-        name='구름 복도, 끝나지 않는 꿈', en='ｃｌｏｕｄ　ｈａｌｌｗａｙ', short=['ｃｌｏｕｄ　ｈａｌｌｗａｙ', '끝나지 않는 꿈'], emoji='☁️',
+        name='구름 복도, 끝나지 않는 꿈', en='ｃｌｏｕｄ　ｈａｌｌｗａｙ', short=['ｃｌｏｕｄ\u3000ｈａｌｌｗａｙ', 'an endless dream hallway'], emoji='☁️',
         style=['dream_glass', 'dream_ambient', 'dreamwave'], layers={'vinyl': -22}, pixel=True,
         scenes=['px_clouds', 'px_pool', 'px_clouds', 'px_city', 'px_clouds', 'px_train'], thumb='px_clouds', glow='#c9a8ff', kids=False, scene_db=-2,
         sub='드림코어 · 리미널 스페이스 앰비언트 수면음악',
         desc='분홍 체크무늬 바닥이 끝없이 이어지는 구름 위 복도, 아무도 없는 밤의 실내 수영장. 어디선가 본 것 같은 낯익은 꿈속 공간에서 유리 종과 신스 패드가 천천히 퍼집니다.',
         tags=['드림코어', 'dreamcore', '리미널 스페이스', 'liminal space', '앰비언트', 'ambient', '도트', '픽셀아트', 'pixel art', '베이퍼웨이브', 'vaporwave', '수면음악', '명상음악', 'sleep music', '꿈', 'weirdcore']),
     'dream_aquatic': dict(
-        name='1995 물속 유적, 꿈속 앰비언트', en='ａｑｕａｔｉｃ　ｄｒｅａｍ', year='1995.', short=['ａｑｕａｔｉｃ　ｄｒｅａｍ', '물속 유적에서 잠들기'], emoji='🫧',
+        name='1995 물속 유적, 꿈속 앰비언트', en='ａｑｕａｔｉｃ　ｄｒｅａｍ', year='1995.', short=['ａｑｕａｔｉｃ\u3000ｄｒｅａｍ', 'sleep in the sunken ruins'], emoji='🫧',
         style=['aquatic', 'aquatic_amb', 'aquatic', 'dream_glass'], layers={'underwater': -22, 'vinyl': -24}, pixel=True,
         scenes=['px_pool', 'px_clouds', 'px_pool', 'px_room', 'px_pool', 'px_clouds'], thumb='px_pool', glow='#6fe7ff', kids=False, scene_db=-2,
         sub='90년대 게임 감성 · 물속 드림코어 앰비언트 수면음악',
@@ -207,21 +207,21 @@ THEMES = {
         tags=['드림코어', 'dreamcore', '앰비언트', 'ambient', '물속 음악', 'underwater ambience', '90년대 게임 감성', 'nostalgia', '향수', '리미널 스페이스', 'liminal space', '도트', '픽셀아트', 'pixel art', '수면음악', 'sleep music', 'vaporwave', '로파이']),
     # ───────── 시티팝 (1980~90년대 일본 버블 · 미국 80년대) — 고해상도 도트 + VHS, 썸네일에 캠코더식 연도
     'citypop_drive': dict(
-        name='1988 도쿄, 퇴근길 밤의 고속도로', en='ｍｉｄｎｉｇｈｔ　ｄｒｉｖｅ', year='1988.', short=['ｍｉｄｎｉｇｈｔ　ｄｒｉｖｅ', '퇴근길 밤의 고속도로'], emoji='🌃',
+        name='1988 도쿄, 퇴근길 밤의 고속도로', en='ｍｉｄｎｉｇｈｔ　ｄｒｉｖｅ', year='1988.', short=['ｍｉｄｎｉｇｈｔ\u3000ｄｒｉｖｅ', 'midnight highway, 1988'], emoji='🌃',
         style=['citypop', 'dreamwave', 'dream_vibes'], layers={'vinyl': -22}, pixel=True,
         scenes=['cp_drive', 'cp_room', 'cp_drive', 'cp_boulevard'], thumb='cp_drive', glow='#ff4fa0', kids=False, scene_db=-2,
         sub='시티팝 · 80년대 드림웨이브 수면음악',
         desc='1988년 도쿄, 야근을 마치고 올라탄 밤의 고속도로. 네온 간판과 붉은 철탑이 창밖으로 흐르고, 카오디오에서는 오래된 카세트가 돌아갑니다. 80년대 신스와 일렉피아노로 새로 작곡한 시티팝풍 수면음악이에요.',
         tags=['시티팝', 'city pop', '80년대 음악', '1980s', '버블 시대', '베이퍼웨이브', 'vaporwave', '신스웨이브', 'synthwave', '레트로', '드라이브 음악', '퇴근길 음악', '수면음악', 'lofi', 'VHS', '도트']),
     'citypop_mansion': dict(
-        name='1989 버블 시대, 바닷가 맨션의 노을', en='ｂｕｂｂｌｅ　ｓｕｎｓｅｔ', year='1989.', short=['ｂｕｂｂｌｅ　ｓｕｎｓｅｔ', '바닷가 맨션의 노을'], emoji='🌇',
+        name='1989 버블 시대, 바닷가 맨션의 노을', en='ｂｕｂｂｌｅ　ｓｕｎｓｅｔ', year='1989.', short=['ｂｕｂｂｌｅ\u3000ｓｕｎｓｅｔ', 'sunset through the blinds'], emoji='🌇',
         style=['citypop_vibes', 'dream_glass', 'dreamwave'], layers={'vinyl': -18}, pixel=True,
         scenes=['cp_room', 'cp_boulevard', 'cp_room', 'cp_drive'], thumb='cp_room', glow='#ff9a6a', kids=False, scene_db=-1,
         sub='시티팝 · 레트로 로파이 · 잠들기 전 음악',
         desc='1989년, 버블 시대의 바닷가 맨션. 블라인드 사이로 노을빛 줄무늬가 들어오고, 턴테이블 위 레코드와 오디오의 VU 미터가 천천히 흔들립니다. LP 잡음과 함께 듣는 느린 시티팝 수면음악이에요.',
         tags=['시티팝', 'city pop', '버블 시대', '80년대', '90년대', '레트로', 'retro', '로파이', 'lofi', 'LP', '턴테이블', '노을', '수면음악', 'vaporwave', 'VHS', '도트']),
     'citypop_miami': dict(
-        name='1986 해변 대로, 야자수와 노을', en='ｏｃｅａｎ　ｂｏｕｌｅｖａｒｄ', year='1986.', short=['ｏｃｅａｎ　ｂｏｕｌｅｖａｒｄ', '야자수와 노을, 해변 대로'], emoji='🌴',
+        name='1986 해변 대로, 야자수와 노을', en='ｏｃｅａｎ　ｂｏｕｌｅｖａｒｄ', year='1986.', short=['ｏｃｅａｎ\u3000ｂｏｕｌｅｖａｒｄ', 'palm trees at dusk'], emoji='🌴',
         style=['dreamwave', 'citypop', 'dream_ambient'], layers={'vinyl': -22}, pixel=True,
         scenes=['cp_boulevard', 'cp_drive', 'cp_boulevard', 'cp_room'], thumb='cp_boulevard', glow='#ffb050', kids=False, scene_db=-1,
         sub='80년대 아웃런 · 신스웨이브 수면음악',
@@ -229,7 +229,7 @@ THEMES = {
         tags=['신스웨이브', 'synthwave', '아웃런', 'outrun', '80년대', '1980s', '레트로', 'retrowave', '마이애미', '야자수', '노을', '시티팝', '수면음악', 'vaporwave', 'VHS', '도트']),
     # ───────── 비 오는 80~90년대 도시 — 채널 주인이 준 그림 그대로 + 비만 내림 (rainimg.py · assets/rain_*.png)
     'rain_tokyo1989': dict(
-        name='1989 도쿄, 비 오는 퇴근길', en='ｔｏｋｙｏ　ｒａｉｎ　１９８９', year='平成元年', short=['ｔｏｋｙｏ　ｒａｉｎ　１９８９', '비 오는 신주쿠 퇴근길'], emoji='🌧️',
+        name='1989 도쿄, 비 오는 퇴근길', en='ｔｏｋｙｏ　ｒａｉｎ　１９８９', year='平成元年', short=['ｔｏｋｙｏ\u3000ｒａｉｎ\u3000１９８９', 'rainy night in shinjuku'], emoji='🌧️',
         style=['dream_vibes', 'citypop', 'dream_glass', 'dreamwave'], layers={'vinyl': -22}, pixel=True,
         thumb_file='rain_crt.png', thumb_text=False, minutes=154,                     # 썸네일 브라운관 속 '♪ 2:34:01' 과 같은 길이
         scenes=['img_shinjuku', 'img_office_street', 'img_shinjuku', 'img_office_street'], thumb='img_shinjuku', glow='#ff4f7a', kids=False, scene_db=-1,
@@ -237,7 +237,7 @@ THEMES = {
         desc='1989년, 헤이세이가 막 시작된 도쿄. 네온 간판이 빛나는 신주쿠 거리와 오래된 오피스 골목에 밤비가 조용히 내립니다. 빗소리와 함께 흐르는 80년대 신스·일렉피아노 드림코어 수면음악입니다.',
         tags=['시티팝', 'city pop', '드림코어', 'dreamcore', '빗소리', 'rain', '80년대', '1989', '도쿄', '신주쿠', '로파이', 'lofi', '베이퍼웨이브', 'vaporwave', '도트', '픽셀아트', 'pixel art', '수면음악', 'sleep music', 'VHS']),
     'rain_ny1985': dict(
-        name='1985 뉴욕에서 LA까지, 비 오는 밤', en='ｒａｉｎｙ　ｎｉｇｈｔ　１９８５', year='1985.', short=['ｒａｉｎｙ　ｎｉｇｈｔ　１９８５', '비 오는 밤, 맨해튼과 LA'], emoji='🌃',
+        name='1985 뉴욕에서 LA까지, 비 오는 밤', en='ｒａｉｎｙ　ｎｉｇｈｔ　１９８５', year='1985.', short=['ｒａｉｎｙ\u3000ｎｉｇｈｔ\u3000１９８５', 'rain on the window, 1985'], emoji='🌃',
         style=['dreamwave', 'dream_ambient', 'citypop_vibes', 'dream_vibes'], layers={'vinyl': -22}, pixel=True,
         thumb_file='rain_la_main.png',
         scenes=['img_la_main', 'img_manhattan', 'img_la_sunset', 'img_manhattan'], thumb='img_la_main', glow='#4ae0ff', kids=False, scene_db=-1,

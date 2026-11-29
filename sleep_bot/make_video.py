@@ -134,6 +134,18 @@ def make_short(th, theme, seed, wav, out, name, minutes, secs=45, start=300.0, l
     thumb = out / f'{name}_short_thumb.jpg'; Image.alpha_composite(th_img, Image.open(ovp)).convert('RGB').save(thumb, quality=92); ovp.unlink()
     title = (f"{en} {th['emoji']} 잠들기 전 1분 | {th['name']} #shorts")[:100]
     tags = list(dict.fromkeys(th['tags'][:10] + ['shorts', '쇼츠']))
+    em = EN_META.get(th.get('key')) if LANG == 'en' else None
+    if em:
+        title = (f"{en} {th['emoji']} {em[0]} — 1 minute before sleep #shorts #dreamcore")[:100]; tags = list(dict.fromkeys(em[3] + ['shorts']))
+        body = f"""{em[2].split('.')[0]}.
+🌙 Full {dur_en(minutes)} version on the channel.
+🔔 New 3-hour mix every Friday → https://www.youtube.com/channel/UCV2yZPs2ZaFXZE3x-gXfFBg?sub_confirmation=1
+
+All music and visuals are original, made by this channel.
+
+{' '.join('#' + x.replace(' ', '') for x in tags[:6])}"""
+        log(f'  쇼츠 {mp4.name} {mp4.stat().st_size / 1e6:.1f}MB')
+        return dict(file=mp4.name, thumb=thumb.name, title=title, yt=f'{title}\n\n{body}', tags=tags, sec=secs)
     body = f"""{th['desc'].split('.')[0]}.
 🌙 풀버전({dur_ko(minutes).strip()})은 채널에서 끊김 없이 들을 수 있어요.
 🔔 구독하면 매주 화·금 새 수면음악 → https://www.youtube.com/channel/UCV2yZPs2ZaFXZE3x-gXfFBg?sub_confirmation=1
@@ -177,6 +189,22 @@ def thumbnail(th, seed, path, vol=None, minutes=60):
     img.convert('RGB').save(path, quality=92)
 
 
+# ───────── 2026.11.29 해외 시청자용(영어) 제목·설명 — SLEEP_LANG=ko 로 예전 한국어
+LANG = os.environ.get('SLEEP_LANG', 'en')
+EN_META = {
+ 'dream_aquatic': ('1995 Underwater Ruins', 'Underwater Dreamcore Ambient for Sleep', 'An old game console left on late at night, the slow floating music of a forgotten water stage. Sunken ruins, an empty indoor pool at midnight, and a hallway in the clouds — newly composed nostalgic dreamcore ambience to drift off to.', ['dreamcore', 'underwater ambience', 'aquatic ambience', '90s nostalgia', 'liminal space', 'sleep music', 'ambient', 'pixel art', 'nostalgic music', 'dreamcore music']),
+ 'rain_tokyo1989': ('Tokyo 1989, Rainy Night', 'Rainy City Pop & Dreamcore Lofi for Sleep', 'Tokyo, 1989 — the first year of Heisei. Night rain falls quietly on neon-lit Shinjuku streets and old office alleys, while warm 80s synths and electric piano drift through the sound of the rain.', ['city pop', 'tokyo 1989', 'rain sounds', 'japanese city pop', 'dreamcore', 'lofi', 'sleep music', '80s music', 'vaporwave', 'rainy night']),
+ 'citypop_drive': ('Tokyo 1988, Midnight Highway', 'City Pop & 80s Dreamwave for Sleep', 'Tokyo, 1988. After a late shift, a quiet drive down the midnight highway. Neon signs and a red tower slide past the window while an old cassette spins in the car stereo.', ['city pop', 'night drive', '80s music', 'japanese city pop', 'dreamwave', 'synthwave', 'sleep music', 'vaporwave', 'retro', 'lofi']),
+ 'dream_lasttrain': ('The Last Train Home', 'Pixel Dreamcore Lofi for Sleep', 'The last train after a long day. A sunset city drifts past the window as 80s synth pads and electric piano wobble like an old tape, softly carried by the rhythm of the rails.', ['dreamcore', 'last train', 'lofi', 'pixel art', 'sleep music', 'liminal space', 'nostalgia', 'dreamwave', 'study music', 'ambient']),
+ 'rain_ny1985': ('Rainy Night 1985', '80s Synthwave & Rain Sounds for Sleep', '1985. Neon on wet LA streets, rain on the window of an old Manhattan office, palm trees in the dusk. Gentle 80s synthwave flows over the sound of the rain.', ['synthwave', '80s music', 'rain sounds', 'dreamcore', 'retrowave', 'sleep music', 'rainy night', 'nostalgia', 'lofi', 'ambient']),
+ 'citypop_mansion': ('Bubble Sunset 1989', 'City Pop & Retro Lofi for Sleep', '1989, a seaside mansion in the bubble era. Sunset stripes through the blinds, a record turning on the turntable and VU meters slowly swaying — warm city pop lofi with soft vinyl crackle.', ['city pop', 'bubble era', 'vinyl', 'lofi', 'retro', 'sleep music', 'japanese city pop', 'sunset', 'chill', 'nostalgia']),
+ 'dream_rainroom': ('3AM Rain Room', 'Rain, Vinyl Crackle & Pixel Lofi for Sleep', 'Rain outside, only a CRT monitor glowing in a small room at 3am. The cat is asleep on the bed while slow electric piano and vibraphone drift over vinyl crackle and rain.', ['lofi', 'rain sounds', 'vinyl crackle', 'pixel art', 'sleep music', 'study music', 'cozy', 'dreamcore', '3am', 'chill']),
+ 'citypop_miami': ('Ocean Boulevard 1986', '80s Outrun & Synthwave for Sleep', 'Summer 1986. A striped sunset sinks into the sea along the beach boulevard, palm trees sway and hotel neon flickers on. 80s synthwave over the sound of the waves.', ['synthwave', 'outrun', '80s music', 'retrowave', 'miami', 'sleep music', 'ocean waves', 'nostalgia', 'vaporwave', 'sunset']),
+ 'dream_cloudhall': ('Cloud Hallway, Endless Dream', 'Dreamcore & Liminal Space Ambient for Sleep', 'A pink checkered hallway stretching endlessly above the clouds, an empty indoor pool at night. In a familiar dream space you have seen somewhere before, glass bells and synth pads slowly spread out.', ['dreamcore', 'liminal space', 'ambient', 'weirdcore', 'sleep music', 'dream music', 'nostalgia', 'backrooms ambience', 'relaxing', 'pixel art'])}
+def dur_en(minutes):
+    h, m = divmod(int(minutes), 60)
+    return (f'{h} Hour' + ('s' if h > 1 else '') if h else '') + (f' {m} Min' if m else '') if h else f'{m} Min'
+
 def dur_ko(minutes):
     h, m = divmod(int(minutes), 60)
     return (f'{h}시간' if h else '') + (f' {m}분' if m else '') if h else f'{m}분'
@@ -189,6 +217,25 @@ SCENE_KO = {'night': '밤하늘', 'rainwin': '비 오는 창', 'sea': '달빛 �
 
 
 def yt_text(th, vol, songs, minutes, seg=90.0):
+    em = EN_META.get(th.get('key')) if LANG == 'en' else None
+    if em:
+        core, sub, desc, etags = em
+        title = f"{th.get('en', core)} {th['emoji']} {core} | {dur_en(minutes)} {sub}" + (f' Vol.{vol}' if vol and vol > 1 else '')
+        if len(title) > 100: title = f"{core} {th['emoji']} {dur_en(minutes)} {sub}"
+        body = f"""{desc}
+
+🌙 {dur_en(minutes)} of seamless music. It fades in slowly and fades out over the last minute, so it won't wake you up.
+💤 Dim your screen, turn the volume down, and let it play.
+
+━━━━━━━━━━
+🎵 About the music
+All music, ambient sounds and visuals in this video are original works composed, synthesized and produced by this channel with our own programs. No external tracks, samples or stock footage are used.
+
+🔔 A new 3-hour dreamcore / city pop mix every Friday night (US time). Subscribe and sleep well.
+👉 https://www.youtube.com/channel/UCV2yZPs2ZaFXZE3x-gXfFBg?sub_confirmation=1
+
+{' '.join('#' + t.replace(' ', '') for t in etags[:8])}"""
+        return title[:100], body, etags
     title = f"{th['emoji']} {th['name']} {dur_ko(minutes).strip()} | {th['sub']}" + (f' Vol.{vol}' if vol and vol > 1 else '')
     if th.get('en'): title = f"{th['en']} {th['emoji']} {th['name']} {dur_ko(minutes).strip()}" + (f' Vol.{vol}' if vol and vol > 1 else '') + f" | {th['sub']}"
     keys = []; seen = set()
@@ -237,7 +284,7 @@ XF = 8.0   # 장면 전환 시간(초) — 영상과 소리가 같은 시점에 
 
 
 def make(theme, seed, minutes, out, vol=None, seg=90.0, log=print):
-    th = T.THEMES[theme]; out = Path(out); out.mkdir(parents=True, exist_ok=True); name = f'{theme}_{seed}'
+    th = dict(T.THEMES[theme], key=theme); out = Path(out); out.mkdir(parents=True, exist_ok=True); name = f'{theme}_{seed}'
     t0 = time.time()
     log(f'[1/4] 오디오 — {th["name"]} ({minutes}분)')
     wav = out / f'{name}.wav'
