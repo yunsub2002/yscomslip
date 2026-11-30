@@ -57,3 +57,26 @@ class ImgManhattan(ImgRain): FILE = 'rain_manhattan.png'; GROUND = None; SLANT =
 
 IMG_SCENES = {'img_shinjuku': ImgShinjuku, 'img_office_street': ImgOfficeStreet, 'img_la_main': ImgLAMain, 'img_la_sunset': ImgLASunset, 'img_manhattan': ImgManhattan}
 IMG_KO = {'img_shinjuku': '비 오는 신주쿠', 'img_office_street': '비 오는 도쿄 오피스 거리', 'img_la_main': '비 오는 LA 거리', 'img_la_sunset': '노을과 비, LA', 'img_manhattan': '비 오는 맨해튼 사무실'}
+
+
+# ───────── 2026.11.30 이자카야 도트 (원본 그림 직접 생성)
+class ImgIzkDrink(ImgRain): FILE = 'izk_drink.png'; GROUND = None; AMOUNT = 0.0
+class ImgIzkWindow(ImgRain): FILE = 'izk_window.png'; GROUND = None; SLANT = .1; RAIN_BOX = (0, 120, 1280, 410); AMOUNT = .55; TINT = (175, 190, 225)
+class ImgIzkSmoke(ImgRain):
+    FILE = 'izk_smoke.png'; GROUND = None; SLANT = .06; RAIN_BOX = (0, 90, 1010, 400); AMOUNT = .5; TINT = (170, 185, 220)
+    def frame(s, t):
+        f = ImgRain.frame(s, t); im = Image.fromarray((f * 255).astype('uint8')).convert('RGBA')
+        ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); x0, y0 = 628, 286
+        for k in range(16):                                            # 4px 도트 담배 연기: 천천히 흔들리며 올라가 흩어짐
+            age = (t * .22 + k / 16) % 1.0; y = y0 - age * 190; x = x0 + math.sin(age * 5 + k * .7) * 14 * age - age * 18
+            r = 6 + age * 22; a = int(165 * (1 - age) ** 1.2)
+            for dx in range(-int(r), int(r) + 1, 4):
+                for dy in range(-int(r / 2), int(r / 2) + 1, 4):
+                    if dx * dx / (r * r) + dy * dy * 4 / (r * r) <= 1:
+                        px, py = int(x + dx) // 4 * 4, int(y + dy) // 4 * 4; d.rectangle([px, py, px + 3, py + 3], fill=(232, 234, 242, a))
+        g = int(150 + 80 * (0.5 + 0.5 * math.sin(t * 2.3))); d.rectangle([628, 288, 631, 291], fill=(255, 110, 50, g))   # 담뱃불 깜빡임
+        return np.asarray(Image.alpha_composite(im, ov).convert('RGB')).astype(np.float32) / 255
+
+
+IMG_SCENES.update({'img_izk_drink': ImgIzkDrink, 'img_izk_window': ImgIzkWindow, 'img_izk_smoke': ImgIzkSmoke})
+IMG_KO.update({'img_izk_drink': '퇴근 후 이자카야', 'img_izk_window': '비 내리는 이자카야 창가', 'img_izk_smoke': '창가의 담배 한 개비'})

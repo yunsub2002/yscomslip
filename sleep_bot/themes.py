@@ -244,6 +244,13 @@ THEMES = {
         sub='80년대 신스웨이브 · 빗소리 드림코어 수면음악',
         desc='1985년, 비 내리는 LA 거리의 네온과 트렌치코트, 창밖으로 비가 내리는 맨해튼의 오래된 사무실, 그리고 노을 속 야자수. 빗소리 위로 흐르는 80년대 신스웨이브 드림코어 수면음악입니다.',
         tags=['신스웨이브', 'synthwave', '드림코어', 'dreamcore', '빗소리', 'rain', '80년대', '1985', '뉴욕', '맨해튼', 'LA', '로스앤젤레스', '레트로', 'retrowave', '로파이', 'lofi', '도트', '픽셀아트', '수면음악', 'VHS']),
+    'citypop_izakaya': dict(
+        name='1989 버블 도쿄, 비 오는 이자카야', en='ｎｉｇｈｔ　ｉｚａｋａｙａ', year='1989.', short=['ｎｉｇｈｔ　ｉｚａｋａｙａ', 'rain, beer and a cigarette'], emoji='🍶',
+        style=['plastic', 'citypop', 'plastic', 'dream_vibes'], layers={'vinyl': -22, 'rain': -20}, pixel=True, minutes=120,
+        scenes=['img_izk_drink', 'img_izk_window', 'img_izk_smoke', 'img_izk_window'], thumb='img_izk_smoke', glow='#ff6fa0', kids=False, scene_db=-1,
+        sub='버블 시대 시티팝 · 우울한 도트 로파이',
+        desc='1989년 버블 시대 도쿄, 퇴근 후의 작은 이자카야. 맥주잔을 기울이는 동료들, 그리고 비 내리는 창가에서 혼자 담배를 피우는 남자. 화려했지만 어딘가 쓸쓸했던 그 시절의 시티팝 감성으로 새로 작곡한 2시간 음악입니다.',
+        tags=['시티팝', 'city pop', '이자카야', 'izakaya', '버블 시대', '1989', '도트', '픽셀아트', 'pixel art', '로파이', 'lofi', '빗소리', '우울', 'melancholic', 'japanese city pop', 'vaporwave', 'sleep music']),
 }
 # 아기 테마와 어른 테마가 번갈아 나오도록
 OLD_ROTATION = ['rain_lullaby', 'brown_noise', 'humming_lullaby', 'waves_piano', 'lotus_gayageum', 'felt_nocturne', 'womb', 'rain_only', 'lullaby', 'camping_guitar',
@@ -251,7 +258,7 @@ OLD_ROTATION = ['rain_lullaby', 'brown_noise', 'humming_lullaby', 'waves_piano',
             'night_guitar', 'tent_rain', 'windchime', 'citypop_drive', 'thunder_piano', 'cat_purr', 'clock_epiano', 'citypop_mansion', 'flute_meditation', 'snow_harp', 'singing_bowl', 'citypop_miami']
 DREAM3 = ['dream_lasttrain', 'dream_rainroom', 'dream_cloudhall']          # 320 도트 드림코어 (자동 순서에서는 뺌, 직접 고를 때만)
 CITYPOP3 = ['citypop_drive', 'citypop_mansion', 'citypop_miami']
-RAIN2 = ['rain_tokyo1989', 'rain_ny1985']                                 # 비 오는 80~90년대 도시 (직접 고를 때만)
+RAIN2 = ['rain_tokyo1989', 'rain_ny1985', 'citypop_izakaya']                                 # 비 오는 80~90년대 도시 (직접 고를 때만)
 # 2026-11-27 채널 콘셉트 변경: 주 1회 3시간 · 드림코어 / 시티팝 드림코어 / 90년대 향수 앰비언트만 순서대로
 ROTATION = ['dream_aquatic', 'rain_tokyo1989', 'citypop_drive', 'dream_lasttrain', 'rain_ny1985', 'citypop_mansion', 'dream_rainroom', 'citypop_miami', 'dream_cloudhall']
 assert set(OLD_ROTATION) | set(DREAM3) | set(RAIN2) | set(ROTATION) == set(THEMES) and len(ROTATION) == len(set(ROTATION)) and set(ROTATION) <= set(THEMES)
